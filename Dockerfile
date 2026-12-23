@@ -1,4 +1,4 @@
-FROM node:24-alpine as build
+FROM node:24-alpine AS build
 WORKDIR /app
 RUN corepack enable
 COPY package*.json pnpm-lock.yaml ./
@@ -7,7 +7,7 @@ COPY . .
 RUN pnpm run build
 
 #ETAPA 2
-FROM node:24-alpine as production
+FROM node:24-alpine AS production
 WORKDIR /app
 RUN corepack enable
 COPY package.json pnpm-lock.yaml ./
