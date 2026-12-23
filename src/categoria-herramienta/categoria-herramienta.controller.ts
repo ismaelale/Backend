@@ -3,7 +3,7 @@ import { CategoriaHerramientaService } from './categoria-herramienta.service.js'
 import { CreateCategoriaHerramientaDto } from './dto/create-categoria-herramienta.dto.js';
 import { UpdateCategoriaHerramientaDto } from './dto/update-categoria-herramienta.dto.js';
 
-@Controller('api/categorias')
+@Controller('api/herramientas')
 export class CategoriaHerramientaController {
   constructor(private readonly categoriaHerramientaService: CategoriaHerramientaService) {}
 
