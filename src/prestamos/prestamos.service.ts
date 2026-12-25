@@ -88,8 +88,12 @@ export class PrestamosService {
       return await this.entrega.save(creacionEntregaPrestamo);
 
     }catch(error){
-      if(error instanceof ConflictException){
-        throw error;
+      if(error instanceof QueryFailedError){
+        const dbError = error.driverError as {code?: string; sqlmessage?: string; error?: number};
+
+        if(dbError.error === 1644 || dbError.code === 'ER_SIGNAL_EXCEPTION'){
+          throw new ConflictException(dbError.sqlmessage)
+        }
       }
       throw new InternalServerErrorException('Error: ' + error)
     }

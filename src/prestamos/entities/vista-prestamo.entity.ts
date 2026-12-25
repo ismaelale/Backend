@@ -19,9 +19,6 @@ export class VistaPrestamoEntity{
     FechaDevolucion: Date;
 
     @ViewColumn()
-    Disponibilidad: string;
-
-    @ViewColumn()
     Entregado: string;
 
 }

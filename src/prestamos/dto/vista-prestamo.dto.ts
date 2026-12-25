@@ -13,8 +13,6 @@ export class VistaPrestamo {
     @IsDate()
     FechaDevolucion: Date;
     @IsString()
-    Disponibilidad: string;
-    @IsString()
     Entregado: string;
 
 }
