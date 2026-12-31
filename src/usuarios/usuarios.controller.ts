@@ -7,9 +7,9 @@ import { UpdateUsuarioDto } from './dto/update-usuario.dto.js';
 export class UsuariosController {
   constructor(private readonly usuariosService: UsuariosService) {}
 
-  @Post()
-  create(@Body() createUsuarioDto: CreateUsuarioDto) {
-    return this.usuariosService.create(createUsuarioDto);
+  @Post('add-user')
+  async create(@Body() createUsuarioDto: CreateUsuarioDto) {
+    return await this.usuariosService.create(createUsuarioDto);
   }
 
   @Get('vista')

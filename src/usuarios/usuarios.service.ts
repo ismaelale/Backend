@@ -12,8 +12,39 @@ export class UsuariosService {
     @InjectRepository(Usuario) private readonly us: Repository<Usuario>
   ){}
 
-  create(createUsuarioDto: CreateUsuarioDto) {
-    return 'This action adds a new usuario';
+  async create(createUsuarioDto: CreateUsuarioDto) {
+    
+    try{
+
+      const usuarioExistente = await this.us.findOne({
+        where: {usuario: createUsuarioDto.usuario}
+      });
+
+      if(usuarioExistente){
+        throw new ConflictException('Usuario ya existente');
+      }
+
+      const nuevoUsuario = await this.us.create({
+        nombre: createUsuarioDto.nombre,
+        usuario: createUsuarioDto.usuario,
+        contra: createUsuarioDto.contra,
+        rol: {
+          codigo: createUsuarioDto.rol.codigo
+        },
+        area: {
+          codigo: createUsuarioDto.area.codigo
+        }
+      });
+
+      return await this.us.save(nuevoUsuario);
+
+    }catch(error){
+      if(error instanceof ConflictException){
+        throw error;
+      }
+      throw new InternalServerErrorException('Error: ' + error)
+    }
+
   }
 
   async findAll() {

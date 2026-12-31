@@ -12,6 +12,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { VistaPrestamoEntity } from './prestamos/entities/vista-prestamo.entity.js';
 import { Entrega } from './prestamos/entities/entrega.entity.js';
+import { ReportsModule } from './reports/reports.module.js';
+import { PrinterModule } from './printer/printer.module.js';
 
 @Module({
   imports: [ConfigModule.forRoot({isGlobal: true}),
@@ -30,7 +32,7 @@ import { Entrega } from './prestamos/entities/entrega.entity.js';
         extra: {allowPublicKeyRetrieval: true},
       })
   }),
-    CategoriaHerramientaModule, AreaTrabajoModule, RolesModule, EstadoHerramientaModule, UsuariosModule, HerramientasModule, PrestamosModule, VistaPrestamoEntity, Entrega],
+    CategoriaHerramientaModule, AreaTrabajoModule, RolesModule, EstadoHerramientaModule, UsuariosModule, HerramientasModule, PrestamosModule, VistaPrestamoEntity, Entrega, ReportsModule, PrinterModule],
   controllers: [AppController],
   providers: [AppService],
 })

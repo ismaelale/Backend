@@ -3,7 +3,7 @@ import { AreaTrabajoService } from './area-trabajo.service.js';
 import { CreateAreaTrabajoDto } from './dto/create-area-trabajo.dto.js';
 import { UpdateAreaTrabajoDto } from './dto/update-area-trabajo.dto.js';
 
-@Controller('area-trabajo')
+@Controller('api/area-trabajo')
 export class AreaTrabajoController {
   constructor(private readonly areaTrabajoService: AreaTrabajoService) {}
 
@@ -13,8 +13,8 @@ export class AreaTrabajoController {
   }
 
   @Get()
-  findAll() {
-    return this.areaTrabajoService.findAll();
+  async findAll() {
+    return await this.areaTrabajoService.findAll();
   }
 
   @Get(':id')
