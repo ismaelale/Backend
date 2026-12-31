@@ -60,8 +60,7 @@
   "pnpm": {
     "onlyBuiltDependencies": [
       "bcrypt",
-      "@nestjs/core",
-      "@swc/core"
+      "@nestjs/core"
     ]
   }
 }
