@@ -17,6 +17,11 @@ export class UsuariosController {
     return await this.usuariosService.findAll();
   }
 
+  @Post('login')
+  async login(@Body() LoginDto: {usuario: string, contraseña: string}){
+    return await this.usuariosService.login(LoginDto.usuario, LoginDto.contraseña);
+  }
+
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.usuariosService.findOne(+id);

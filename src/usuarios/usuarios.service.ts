@@ -1,9 +1,10 @@
-import { ConflictException, Injectable, InternalServerErrorException } from '@nestjs/common';
+import { ConflictException, Injectable, InternalServerErrorException, UnauthorizedException } from '@nestjs/common';
 import { CreateUsuarioDto } from './dto/create-usuario.dto.js';
 import { UpdateUsuarioDto } from './dto/update-usuario.dto.js';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Usuario } from './entities/usuario.entity.js';
 import { Repository } from 'typeorm';
+import bcrypt from 'bcrypt';
 
 @Injectable()
 export class UsuariosService {
@@ -24,10 +25,12 @@ export class UsuariosService {
         throw new ConflictException('Usuario ya existente');
       }
 
+      const contraseñaEncriptada = bcrypt.hashSync(createUsuarioDto.contra, 10);
+
       const nuevoUsuario = await this.us.create({
         nombre: createUsuarioDto.nombre,
         usuario: createUsuarioDto.usuario,
-        contra: createUsuarioDto.contra,
+        contra: contraseñaEncriptada,
         rol: {
           codigo: createUsuarioDto.rol.codigo
         },
@@ -44,6 +47,31 @@ export class UsuariosService {
       }
       throw new InternalServerErrorException('Error: ' + error)
     }
+
+  }
+
+  async login(usuario: string, contraseña: string){
+
+    const usuarioExistente = await this.us.findOne({
+      where: {usuario},
+    });
+
+    if(!usuarioExistente){
+      throw new UnauthorizedException('Credenciales Incorrecta');
+    }
+
+    const passwordValida = await bcrypt.compare(contraseña, usuarioExistente.contra);
+    if(!passwordValida){
+      throw new UnauthorizedException('Credenciales Incorrecta');
+    }
+
+    return {
+  mensaje: 'Mensaje Exitoso',
+  usuario: {
+    codigo: usuarioExistente.codigo,
+    usuario: usuarioExistente.usuario,
+  },
+};
 
   }
 
